@@ -9613,12 +9613,13 @@
               },
               {
                 "part": "且",
-                "role": "sound",
+                "role": "meaning_sound",
+                "gloss_ko": "조상",
                 "hun_eum": "또 차",
                 "on": "ソ"
               }
             ],
-            "explanation_ko": "제사(礻)로 모시는 윗대라 '조상·할아버지'를 뜻한다."
+            "explanation_ko": "제사(礻)로 모시는 조상(且)이라 '조상·할아버지'를 뜻한다."
           }
         ]
       },
@@ -9717,12 +9718,13 @@
               },
               {
                 "part": "且",
-                "role": "sound",
+                "role": "meaning_sound",
+                "gloss_ko": "조상",
                 "hun_eum": "또 차",
                 "on": "ソ"
               }
             ],
-            "explanation_ko": "제사(礻)로 모시는 윗대라 '조상·할아버지'를 뜻한다."
+            "explanation_ko": "제사(礻)로 모시는 조상(且)이라 '조상·할아버지'를 뜻한다."
           }
         ]
       },
@@ -19919,12 +19921,13 @@
               },
               {
                 "part": "夅",
-                "role": "sound",
+                "role": "meaning_sound",
+                "gloss_ko": "내려가다",
                 "hun_eum": "내릴 강",
                 "on": "コウ"
               }
             ],
-            "explanation_ko": "언덕(阝)에서 아래로 내려오는 데서 '내리다'를 뜻한다."
+            "explanation_ko": "언덕(阝)에서 아래로 내려오는(夅) 데서 '내리다'를 뜻한다."
           }
         ]
       },
@@ -24025,7 +24028,8 @@
             "parts": [
               {
                 "part": "北",
-                "role": "sound",
+                "role": "meaning_sound",
+                "gloss_ko": "등지다",
                 "hun_eum": "북녘 북"
               },
               {
@@ -24035,7 +24039,7 @@
                 "base": "肉"
               }
             ],
-            "explanation_ko": "몸(月)의 뒤쪽이라 '등'을 뜻한다."
+            "explanation_ko": "몸(月)에서 등진(北) 쪽이라 '등'을 뜻한다."
           }
         ]
       },
@@ -27868,7 +27872,8 @@
             "parts": [
               {
                 "part": "敬",
-                "role": "sound",
+                "role": "meaning_sound",
+                "gloss_ko": "삼가다",
                 "hun_eum": "공경할 경",
                 "on": "ケイ"
               },
@@ -27878,7 +27883,7 @@
                 "gloss_ko": "말"
               }
             ],
-            "explanation_ko": "말(言)로 일깨워 조심시키는 데서 '경계하다'를 뜻한다."
+            "explanation_ko": "말(言)로 일깨워 삼가게(敬) 하는 데서 '경계하다'를 뜻한다."
           },
           {
             "char": "察",
@@ -29806,7 +29811,8 @@
               },
               {
                 "part": "動",
-                "role": "sound",
+                "role": "meaning_sound",
+                "gloss_ko": "움직이다",
                 "hun_eum": "움직일 동",
                 "on": "ドウ"
               }
@@ -41108,7 +41114,8 @@
             "parts": [
               {
                 "part": "亡",
-                "role": "sound",
+                "role": "meaning_sound",
+                "gloss_ko": "없어지다",
                 "hun_eum": "망할 망",
                 "on": "ボウ"
               },
@@ -41118,7 +41125,7 @@
                 "gloss_ko": "마음"
               }
             ],
-            "explanation_ko": "마음(心)에서 기억이 없어지는 데서 '잊다'를 뜻한다."
+            "explanation_ko": "마음(心)에서 기억이 없어지는(亡) 데서 '잊다'를 뜻한다."
           }
         ]
       },
@@ -45950,12 +45957,13 @@
               },
               {
                 "part": "夅",
-                "role": "sound",
+                "role": "meaning_sound",
+                "gloss_ko": "내려가다",
                 "hun_eum": "내릴 강",
                 "on": "コウ"
               }
             ],
-            "explanation_ko": "언덕(阝)에서 아래로 내려오는 데서 '내리다'를 뜻한다."
+            "explanation_ko": "언덕(阝)에서 아래로 내려오는(夅) 데서 '내리다'를 뜻한다."
           }
         ]
       },
@@ -50336,7 +50344,7 @@
         "kanji_notes": [
           {
             "char": "酒",
-            "type": "compound",
+            "type": "phono_semantic",
             "parts": [
               {
                 "part": "氵",
@@ -50346,8 +50354,9 @@
               },
               {
                 "part": "酉",
-                "role": "meaning",
-                "gloss_ko": "술 단지"
+                "role": "meaning_sound",
+                "gloss_ko": "술 단지",
+                "hun_eum": "닭 유"
               }
             ],
             "explanation_ko": "술 단지(酉)에 담긴 물(氵)이라 '술'을 뜻한다."
@@ -51471,11 +51480,12 @@
               },
               {
                 "part": "反",
-                "role": "sound",
+                "role": "meaning_sound",
+                "gloss_ko": "되돌리다",
                 "hun_eum": "돌이킬 반"
               }
             ],
-            "explanation_ko": "가던 길(辶)을 되돌아오는 데서 '돌아가다·돌려주다'를 뜻한다."
+            "explanation_ko": "가던 길(辶)을 되돌아오는(反) 데서 '돌아가다·돌려주다'를 뜻한다."
           }
         ]
       },
@@ -52245,7 +52255,8 @@
               },
               {
                 "part": "子",
-                "role": "sound",
+                "role": "meaning_sound",
+                "gloss_ko": "아이",
                 "hun_eum": "아들 자"
               }
             ],
@@ -53565,7 +53576,8 @@
             "parts": [
               {
                 "part": "敬",
-                "role": "sound",
+                "role": "meaning_sound",
+                "gloss_ko": "삼가다",
                 "hun_eum": "공경할 경",
                 "on": "ケイ"
               },
@@ -53575,7 +53587,7 @@
                 "gloss_ko": "말"
               }
             ],
-            "explanation_ko": "말(言)로 일깨워 조심시키는 데서 '경계하다'를 뜻한다."
+            "explanation_ko": "말(言)로 일깨워 삼가게(敬) 하는 데서 '경계하다'를 뜻한다."
           },
           {
             "char": "官",
@@ -55435,7 +55447,8 @@
               },
               {
                 "part": "子",
-                "role": "sound",
+                "role": "meaning_sound",
+                "gloss_ko": "아이",
                 "hun_eum": "아들 자"
               }
             ],
@@ -55934,12 +55947,13 @@
               },
               {
                 "part": "受",
-                "role": "sound",
+                "role": "meaning_sound",
+                "gloss_ko": "주고받다",
                 "hun_eum": "받을 수",
                 "on": "ジュ"
               }
             ],
-            "explanation_ko": "손(扌)으로 건네는 동작이라 '주다'를 뜻한다."
+            "explanation_ko": "손(扌)으로 주고받는(受) 일 가운데 건네는 쪽이라 '주다'를 뜻한다."
           }
         ]
       },
@@ -56380,7 +56394,8 @@
             "parts": [
               {
                 "part": "北",
-                "role": "sound",
+                "role": "meaning_sound",
+                "gloss_ko": "등지다",
                 "hun_eum": "북녘 북"
               },
               {
@@ -56390,7 +56405,7 @@
                 "base": "肉"
               }
             ],
-            "explanation_ko": "몸(月)의 뒤쪽이라 '등'을 뜻한다."
+            "explanation_ko": "몸(月)에서 등진(北) 쪽이라 '등'을 뜻한다."
           }
         ]
       },
@@ -56587,7 +56602,8 @@
             "parts": [
               {
                 "part": "北",
-                "role": "sound",
+                "role": "meaning_sound",
+                "gloss_ko": "등지다",
                 "hun_eum": "북녘 북"
               },
               {
@@ -56597,7 +56613,7 @@
                 "base": "肉"
               }
             ],
-            "explanation_ko": "몸(月)의 뒤쪽이라 '등'을 뜻한다."
+            "explanation_ko": "몸(月)에서 등진(北) 쪽이라 '등'을 뜻한다."
           },
           {
             "char": "広",
@@ -62469,12 +62485,13 @@
               },
               {
                 "part": "氐",
-                "role": "sound",
+                "role": "meaning_sound",
+                "gloss_ko": "밑바닥",
                 "hun_eum": "근본 저",
                 "on": "テイ"
               }
             ],
-            "explanation_ko": "사람(亻)과 관련된 뜻으로 '낮다'를 나타낸다."
+            "explanation_ko": "사람(亻)과 밑바닥(氐)을 합쳐 '낮다'를 나타낸다."
           }
         ]
       },

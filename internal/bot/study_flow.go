@@ -1080,17 +1080,28 @@ func kanjiReadingTypeLabel(readingType model.KanjiReadingType) string {
 }
 
 // Brackets (ADR-080): 扌(手 · 손), 木(나무), sound part 交(사귈 교 · コウ · 발음), 발음 only if readings diverged.
+// A meaning_sound part puts its gloss between its 훈음 and on'yomi (ADR-088): 昏(어두울 혼 · 저물녘 · コン · 뜻+발음).
 func renderKanjiPart(part model.KanjiPart) string {
 	messages := botMessagesByLocale[botDefaultLocale]
-	values := []string{
-		part.Base,
-		part.GlossKo,
-	}
-	if part.Role == model.KanjiPartSound {
+	var values []string
+	switch part.Role {
+	case model.KanjiPartSound:
 		values = []string{
 			part.HunEum,
 			part.On,
 			messages.kanjiSoundPartLabel,
+		}
+	case model.KanjiPartMeaningSound:
+		values = []string{
+			part.HunEum,
+			part.GlossKo,
+			part.On,
+			messages.kanjiMeaningSoundPartLabel,
+		}
+	default:
+		values = []string{
+			part.Base,
+			part.GlossKo,
 		}
 	}
 	shown := make(

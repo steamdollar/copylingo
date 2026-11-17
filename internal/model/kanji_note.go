@@ -23,13 +23,16 @@ type KanjiPartRole string
 const (
 	KanjiPartMeaning KanjiPartRole = "meaning"
 	KanjiPartSound   KanjiPartRole = "sound"
+	// KanjiPartMeaningSound is a sound part that also gives the kanji its meaning (亦聲), such as 昏 dusk in 婚,
+	// where weddings were held at dusk. Only a sound part with a sourced meaning link takes it (ADR-088).
+	KanjiPartMeaningSound KanjiPartRole = "meaning_sound"
 	// KanjiPartForm marks a visible shape whose original role was lost to shinjitai simplification, such as 売 in 読.
 	KanjiPartForm KanjiPartRole = "form"
 )
 
 func (role KanjiPartRole) Valid() bool {
 	switch role {
-	case KanjiPartMeaning, KanjiPartSound, KanjiPartForm:
+	case KanjiPartMeaning, KanjiPartSound, KanjiPartMeaningSound, KanjiPartForm:
 		return true
 	default:
 		return false
@@ -44,9 +47,10 @@ type KanjiNote struct {
 	ExplanationKo string        `json:"explanation_ko"`
 }
 
-// KanjiPart is a visible component. GlossKo is what a meaning or form part means in this kanji; Base is the kanji a
-// radical variant stands for (手 for 扌, ADR-080). A sound part has no gloss: HunEum is its own 훈음, On the
-// on'yomi it shares with the kanji, empty when the Japanese readings diverged.
+// KanjiPart is a visible component. GlossKo is what a meaning, meaning_sound or form part means in this kanji; Base
+// is the kanji a radical variant stands for (手 for 扌, ADR-080). A sound part has no gloss. Sound and meaning_sound
+// parts carry HunEum, their own 훈음, and On, the on'yomi shared with the kanji, empty when the Japanese readings
+// diverged.
 type KanjiPart struct {
 	Part    string        `json:"part"`
 	Role    KanjiPartRole `json:"role"`

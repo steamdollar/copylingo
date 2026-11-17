@@ -1138,6 +1138,30 @@ func TestRenderKanjiNotes(t *testing.T) {
 			want: []string{"扌(手 · 손) + 旨(뜻 지 · シ · 발음)"},
 		},
 		{
+			name: "meaning_sound part shows its gloss and on'yomi",
+			vocabulary: vocabularyStudyPayload{
+				Kana:  "けっこん",
+				Kanji: "結婚",
+				KanjiNotes: []model.KanjiNote{
+					{
+						Character: "婚",
+						Type:      model.KanjiNotePhonoSemantic,
+						Parts: []model.KanjiPart{
+							{Part: "女", Role: model.KanjiPartMeaning, GlossKo: "여자"},
+							{
+								Part:    "昏",
+								Role:    model.KanjiPartMeaningSound,
+								GlossKo: "저물녘",
+								HunEum:  "어두울 혼",
+								On:      "コン",
+							},
+						},
+					},
+				},
+			},
+			want: []string{"女(여자) + 昏(어두울 혼 · 저물녘 · コン · 뜻+발음)"},
+		},
+		{
 			name: "kanji without a note",
 			vocabulary: vocabularyStudyPayload{
 				Kana:  "じこ",

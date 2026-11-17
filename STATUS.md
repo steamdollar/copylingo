@@ -42,6 +42,7 @@
 
 | 날짜 | 작업 | workthrough |
 |------|------|-------------|
+| 2026-11-17 | 한자 해설 부품 역할에 `meaning_sound`(뜻+발음, 亦聲) 추가: 화면 `昏(어두울 혼 · 저물녘 · コン · 뜻+발음)`, 說文·段注·Wiktionary로 근거를 확인한 47자 교정(후보 122자 검토, 酒·墨 회의→형성) (ADR-088) | [2611171500](docs/workthrough/2611/2611171500_kanji_meaning_sound.md) |
 | 2026-10-27 | 청해 음성 생성기(`AudioGenerator`)를 `internal/service`에서 유일한 사용처인 `cmd/admin/generate_listening_audio`로 이동(unexported), 동작 변화 없음 (ADR-082 후속) | - |
 | 2026-10-27 | 조립부가 채우는 의존의 nil 방어 분기 37곳(service·bot·scheduler·Mini App·청해 음성)과 `Err{Quiz,Study}ActiveSessionDependencyMissing` 삭제, 테스트는 not-found fake로 대체 (ADR-084, 검토 TODO D) | - |
 | 2026-10-27 | session builder 테스트 정리: 8인자 closure fake 4종을 in-memory `builderPool`·`builderStores`로 합쳐 3파일 2,669줄 → 1,479줄, 시나리오 유지 (검토 TODO B 완료) | - |

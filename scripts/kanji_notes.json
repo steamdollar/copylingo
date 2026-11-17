@@ -143,11 +143,12 @@
       },
       {
         "part": "卬",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "우러러보다",
         "hun_eum": "나 앙"
       }
     ],
-    "explanation_ko": "사람(亻)이 고개를 들어 위를 보는 데서 '우러르다'를 뜻한다."
+    "explanation_ko": "사람(亻)이 고개를 들어 우러러보는(卬) 데서 '우러르다'를 뜻한다."
   },
   "仲": {
     "char": "仲",
@@ -161,12 +162,13 @@
       },
       {
         "part": "中",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "가운데",
         "hun_eum": "가운데 중",
         "on": "チュウ"
       }
     ],
-    "explanation_ko": "사람(亻) 사이의 관계와 관련되어 '사이·버금'을 뜻한다."
+    "explanation_ko": "사람(亻)들의 가운데(中)라 '사이·버금'을 뜻한다."
   },
   "件": {
     "char": "件",
@@ -361,12 +363,13 @@
       },
       {
         "part": "氐",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "밑바닥",
         "hun_eum": "근본 저",
         "on": "テイ"
       }
     ],
-    "explanation_ko": "사람(亻)과 관련된 뜻으로 '낮다'를 나타낸다."
+    "explanation_ko": "사람(亻)과 밑바닥(氐)을 합쳐 '낮다'를 나타낸다."
   },
   "住": {
     "char": "住",
@@ -546,12 +549,13 @@
       },
       {
         "part": "系",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "잇다·매다",
         "hun_eum": "맬 계",
         "on": "ケイ"
       }
     ],
-    "explanation_ko": "사람(亻)을 서로 이어 묶는 데서 '매다·관계'를 뜻한다."
+    "explanation_ko": "사람(亻)을 서로 이어 매는(系) 데서 '매다·관계'를 뜻한다."
   },
   "保": {
     "char": "保",
@@ -849,12 +853,13 @@
       },
       {
         "part": "頃",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "기울다",
         "hun_eum": "잠깐 경",
         "on": "ケイ"
       }
     ],
-    "explanation_ko": "사람(亻)이 몸을 한쪽으로 기울이는 데서 '기울다'를 뜻한다."
+    "explanation_ko": "사람(亻)이 몸을 한쪽으로 기울이는(頃) 데서 '기울다'를 뜻한다."
   },
   "僅": {
     "char": "僅",
@@ -886,7 +891,8 @@
       },
       {
         "part": "動",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "움직이다",
         "hun_eum": "움직일 동",
         "on": "ドウ"
       }
@@ -905,12 +911,13 @@
       },
       {
         "part": "象",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "모습",
         "hun_eum": "모양 상",
         "on": "ゾウ"
       }
     ],
-    "explanation_ko": "사람(亻)의 모습과 관련되어 '형상'을 뜻한다."
+    "explanation_ko": "사람(亻)의 모습(象)과 관련되어 '형상'을 뜻한다."
   },
   "僕": {
     "char": "僕",
@@ -1524,7 +1531,8 @@
     "parts": [
       {
         "part": "朿",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "가시",
         "hun_eum": "가시 자",
         "on": "シ"
       },
@@ -1535,7 +1543,7 @@
         "base": "刀"
       }
     ],
-    "explanation_ko": "칼(刂)로 찌르는 동작이라 '찌르다'를 뜻한다."
+    "explanation_ko": "가시(朿)나 칼(刂)로 찌르는 데서 '찌르다'를 뜻한다."
   },
   "刻": {
     "char": "刻",
@@ -1637,7 +1645,8 @@
     "parts": [
       {
         "part": "斉",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "가지런하다",
         "hun_eum": "가지런할 제"
       },
       {
@@ -1647,7 +1656,7 @@
         "base": "刀"
       }
     ],
-    "explanation_ko": "칼(刂)로 고르게 잘라 나누는 데서 '조제하다·약제'를 뜻하고, 斉는 구자체 劑의 齊가 줄어든 모양이다."
+    "explanation_ko": "칼(刂)로 가지런하게(斉) 잘라 나누는 데서 '조제하다·약제'를 뜻하고, 斉는 구자체 劑의 齊가 줄어든 모양이다."
   },
   "剥": {
     "char": "剥",
@@ -1726,7 +1735,8 @@
     "parts": [
       {
         "part": "工",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "일",
         "hun_eum": "장인 공",
         "on": "コウ"
       },
@@ -1736,7 +1746,7 @@
         "gloss_ko": "힘"
       }
     ],
-    "explanation_ko": "힘(力)을 들여 이룬 일이라 '공·공로'를 뜻한다."
+    "explanation_ko": "힘(力)을 들여 이룬 일(工)이라 '공·공로'를 뜻한다."
   },
   "加": {
     "char": "加",
@@ -2080,12 +2090,13 @@
       },
       {
         "part": "劦",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "힘을 합하다",
         "hun_eum": "힘 합할 협",
         "on": "キョウ"
       }
     ],
-    "explanation_ko": "여럿(十)이 힘(劦)을 합치는 데서 '협력하다'를 뜻한다."
+    "explanation_ko": "여럿(十)이 힘을 합치는(劦) 데서 '협력하다'를 뜻한다."
   },
   "博": {
     "char": "博",
@@ -2098,11 +2109,12 @@
       },
       {
         "part": "尃",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "펴다",
         "hun_eum": "펼 부"
       }
     ],
-    "explanation_ko": "두루(十) 널리 미치는 데서 '넓다'를 뜻한다."
+    "explanation_ko": "두루(十) 널리 펴는(尃) 데서 '넓다'를 뜻한다."
   },
   "占": {
     "char": "占",
@@ -2504,7 +2516,8 @@
     "parts": [
       {
         "part": "不",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "아니다",
         "hun_eum": "아닐 불"
       },
       {
@@ -2513,7 +2526,7 @@
         "gloss_ko": "입"
       }
     ],
-    "explanation_ko": "입(口)으로 아니라고 말하는 데서 '부정하다'를 뜻한다."
+    "explanation_ko": "입(口)으로 아니라고(不) 말하는 데서 '부정하다'를 뜻한다."
   },
   "含": {
     "char": "含",
@@ -2621,7 +2634,8 @@
     "parts": [
       {
         "part": "令",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "명령",
         "hun_eum": "명령 령"
       },
       {
@@ -2630,7 +2644,7 @@
         "gloss_ko": "입"
       }
     ],
-    "explanation_ko": "입(口)으로 명령을 내리는 데서 '명하다'를 뜻한다."
+    "explanation_ko": "입(口)으로 명령(令)을 내리는 데서 '명하다'를 뜻한다."
   },
   "和": {
     "char": "和",
@@ -3113,11 +3127,12 @@
       },
       {
         "part": "匀",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "고르다",
         "hun_eum": "고를 균"
       }
     ],
-    "explanation_ko": "흙(土)을 평평하게 고르는 데서 '고르다'를 뜻한다."
+    "explanation_ko": "흙(土)을 평평하게 고르는(匀) 데서 '고르다'를 뜻한다."
   },
   "坊": {
     "char": "坊",
@@ -3404,12 +3419,13 @@
   },
   "墨": {
     "char": "墨",
-    "type": "compound",
+    "type": "phono_semantic",
     "parts": [
       {
         "part": "黒",
-        "role": "meaning",
-        "gloss_ko": "검다"
+        "role": "meaning_sound",
+        "gloss_ko": "검다",
+        "hun_eum": "검을 흑"
       },
       {
         "part": "土",
@@ -3701,12 +3717,13 @@
       },
       {
         "part": "生",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "낳다",
         "hun_eum": "날 생",
         "on": "セイ"
       }
     ],
-    "explanation_ko": "여자(女)가 낳은 혈통을 나타내 '성씨'를 뜻한다."
+    "explanation_ko": "여자(女)가 낳은(生) 혈통을 나타내 '성씨'를 뜻한다."
   },
   "委": {
     "char": "委",
@@ -3788,12 +3805,13 @@
       },
       {
         "part": "昏",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "저물녘",
         "hun_eum": "어두울 혼",
         "on": "コン"
       }
     ],
-    "explanation_ko": "여자(女)를 아내로 맞는 일과 관련되어 '혼인하다'를 뜻한다."
+    "explanation_ko": "여자(女)를 아내로 맞는 혼례를 저물녘(昏)에 치른 데서 '혼인하다'를 뜻한다."
   },
   "婦": {
     "char": "婦",
@@ -3893,7 +3911,8 @@
       },
       {
         "part": "子",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "아이",
         "hun_eum": "아들 자"
       }
     ],
@@ -4969,7 +4988,8 @@
     "parts": [
       {
         "part": "幺",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "작다",
         "hun_eum": "작을 요",
         "on": "ヨウ"
       },
@@ -4979,7 +4999,7 @@
         "gloss_ko": "힘"
       }
     ],
-    "explanation_ko": "힘(力)이 아직 작고 약한 데서 '어리다'를 뜻한다."
+    "explanation_ko": "힘(力)이 아직 작고(幺) 약한 데서 '어리다'를 뜻한다."
   },
   "広": {
     "char": "広",
@@ -5527,7 +5547,8 @@
     "parts": [
       {
         "part": "亡",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "없어지다",
         "hun_eum": "망할 망",
         "on": "ボウ"
       },
@@ -5537,7 +5558,7 @@
         "gloss_ko": "마음"
       }
     ],
-    "explanation_ko": "마음(心)에서 기억이 없어지는 데서 '잊다'를 뜻한다."
+    "explanation_ko": "마음(心)에서 기억이 없어지는(亡) 데서 '잊다'를 뜻한다."
   },
   "忙": {
     "char": "忙",
@@ -6936,12 +6957,13 @@
       },
       {
         "part": "受",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "주고받다",
         "hun_eum": "받을 수",
         "on": "ジュ"
       }
     ],
-    "explanation_ko": "손(扌)으로 건네는 동작이라 '주다'를 뜻한다."
+    "explanation_ko": "손(扌)으로 주고받는(受) 일 가운데 건네는 쪽이라 '주다'를 뜻한다."
   },
   "掛": {
     "char": "掛",
@@ -6973,12 +6995,13 @@
       },
       {
         "part": "采",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "캐다",
         "hun_eum": "캘 채",
         "on": "サイ"
       }
     ],
-    "explanation_ko": "손(扌)으로 따거나 고르는 동작이라 '캐다·가려 뽑다'를 뜻한다."
+    "explanation_ko": "손(扌)으로 캐거나(采) 고르는 동작이라 '캐다·가려 뽑다'를 뜻한다."
   },
   "探": {
     "char": "探",
@@ -7459,7 +7482,8 @@
     "parts": [
       {
         "part": "正",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "바로잡다",
         "hun_eum": "바를 정",
         "on": "セイ"
       },
@@ -7469,7 +7493,7 @@
         "gloss_ko": "치다"
       }
     ],
-    "explanation_ko": "쳐서(攵) 바로잡는 일과 관련되어 '다스리다'를 뜻한다."
+    "explanation_ko": "쳐서(攵) 바로잡는(正) 일과 관련되어 '다스리다'를 뜻한다."
   },
   "故": {
     "char": "故",
@@ -7591,12 +7615,13 @@
       },
       {
         "part": "正",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "바르다",
         "hun_eum": "바를 정",
         "on": "セイ"
       }
     ],
-    "explanation_ko": "묶고(束) 두드려(攵) 바로잡는 데서 '가지런하다'를 뜻한다."
+    "explanation_ko": "묶고(束) 두드려(攵) 바르게(正) 하는 데서 '가지런하다'를 뜻한다."
   },
   "敵": {
     "char": "敵",
@@ -8041,7 +8066,8 @@
     "parts": [
       {
         "part": "莫",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "해 질 녘",
         "hun_eum": "없을 막",
         "on": "ボ"
       },
@@ -8051,7 +8077,7 @@
         "gloss_ko": "해"
       }
     ],
-    "explanation_ko": "해(日)가 지는 때라 '저물다'를 뜻한다."
+    "explanation_ko": "해(日)가 지는 해 질 녘(莫)이라 '저물다'를 뜻한다."
   },
   "曇": {
     "char": "曇",
@@ -8415,12 +8441,13 @@
       },
       {
         "part": "支",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "가지",
         "hun_eum": "지탱할 지",
         "on": "シ"
       }
     ],
-    "explanation_ko": "나무(木)에서 갈라져 나온 것이라 '가지'를 뜻한다."
+    "explanation_ko": "나무(木)에서 갈라져 나온 가지(支)라 '가지'를 뜻한다."
   },
   "柄": {
     "char": "柄",
@@ -8491,12 +8518,13 @@
       },
       {
         "part": "冊",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "엮은 조각들",
         "hun_eum": "책 책",
         "on": "サク"
       }
     ],
-    "explanation_ko": "나무(木)를 엮어 세운 것이라 '울타리'를 뜻한다."
+    "explanation_ko": "나무(木) 조각을 나란히 엮어(冊) 세운 것이라 '울타리'를 뜻한다."
   },
   "査": {
     "char": "査",
@@ -9900,12 +9928,13 @@
       },
       {
         "part": "厓",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "벼랑",
         "hun_eum": "언덕 애",
         "on": "ガイ"
       }
     ],
-    "explanation_ko": "물(氵)과 땅이 맞닿은 곳이라 '물가·끝'을 뜻한다."
+    "explanation_ko": "물(氵)가의 벼랑(厓)이라 '물가·끝'을 뜻한다."
   },
   "液": {
     "char": "液",
@@ -10270,12 +10299,13 @@
       },
       {
         "part": "原",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "근원",
         "hun_eum": "근본 원",
         "on": "ゲン"
       }
     ],
-    "explanation_ko": "물(氵)이 처음 솟아나는 곳이라 '근원'을 뜻한다."
+    "explanation_ko": "물(氵)이 처음 솟아나는 근원(原)이라 '근원'을 뜻한다."
   },
   "準": {
     "char": "準",
@@ -10345,11 +10375,12 @@
       },
       {
         "part": "烕",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "불이 꺼지다",
         "hun_eum": "멸할 멸"
       }
     ],
-    "explanation_ko": "물(氵)로 불을 꺼 없애는 데서 '멸하다·없어지다'를 뜻한다."
+    "explanation_ko": "물(氵)로 불을 꺼(烕) 없애는 데서 '멸하다·없어지다'를 뜻한다."
   },
   "滑": {
     "char": "滑",
@@ -10900,12 +10931,13 @@
       },
       {
         "part": "然",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "타다",
         "hun_eum": "그럴 연",
         "on": "ネン"
       }
     ],
-    "explanation_ko": "불(火)이 붙어 타는 데서 '타다'를 뜻한다."
+    "explanation_ko": "불(火)이 붙어 타는(然) 데서 '타다'를 뜻한다."
   },
   "燥": {
     "char": "燥",
@@ -11825,12 +11857,13 @@
       },
       {
         "part": "垂",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "드리우다",
         "hun_eum": "드리울 수",
         "on": "スイ"
       }
     ],
-    "explanation_ko": "눈(目)이 감기는 데서 '졸다·자다'를 뜻한다."
+    "explanation_ko": "눈(目)꺼풀이 드리워지는(垂) 데서 '졸다·자다'를 뜻한다."
   },
   "督": {
     "char": "督",
@@ -12166,12 +12199,13 @@
       },
       {
         "part": "且",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "조상",
         "hun_eum": "또 차",
         "on": "ソ"
       }
     ],
-    "explanation_ko": "제사(礻)로 모시는 윗대라 '조상·할아버지'를 뜻한다."
+    "explanation_ko": "제사(礻)로 모시는 조상(且)이라 '조상·할아버지'를 뜻한다."
   },
   "祝": {
     "char": "祝",
@@ -12203,12 +12237,13 @@
       },
       {
         "part": "申",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "번개",
         "hun_eum": "펼 신",
         "on": "シン"
       }
     ],
-    "explanation_ko": "제사(礻)로 받드는 대상이라 '신'을 뜻한다."
+    "explanation_ko": "번개(申)를 신으로 받들어 제사(礻)를 지낸 데서 '신'을 뜻한다."
   },
   "祭": {
     "char": "祭",
@@ -14048,7 +14083,8 @@
     "parts": [
       {
         "part": "北",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "등지다",
         "hun_eum": "북녘 북"
       },
       {
@@ -14058,7 +14094,7 @@
         "base": "肉"
       }
     ],
-    "explanation_ko": "몸(月)의 뒤쪽이라 '등'을 뜻한다."
+    "explanation_ko": "몸(月)에서 등진(北) 쪽이라 '등'을 뜻한다."
   },
   "胸": {
     "char": "胸",
@@ -14219,12 +14255,13 @@
       },
       {
         "part": "要",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "허리",
         "hun_eum": "요긴할 요",
         "on": "ヨウ"
       }
     ],
-    "explanation_ko": "몸(月)의 가운데 부분이라 '허리'를 뜻한다."
+    "explanation_ko": "몸(月)의 가운데인 허리(要)라 '허리'를 뜻한다."
   },
   "腹": {
     "char": "腹",
@@ -14929,11 +14966,12 @@
       },
       {
         "part": "韋",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "에워싸다",
         "hun_eum": "가죽 위"
       }
     ],
-    "explanation_ko": "길(行)을 돌며 지키는 데서 '지키다'를 뜻한다."
+    "explanation_ko": "길(行)을 에워싸고(韋) 도는 데서 '지키다'를 뜻한다."
   },
   "衝": {
     "char": "衝",
@@ -15936,12 +15974,13 @@
       },
       {
         "part": "侖",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "조리",
         "hun_eum": "생각할 륜",
         "on": "ロン"
       }
     ],
-    "explanation_ko": "말(言)로 조리 있게 따지는 데서 '논하다'를 뜻한다."
+    "explanation_ko": "말(言)로 조리(侖) 있게 따지는 데서 '논하다'를 뜻한다."
   },
   "諦": {
     "char": "諦",
@@ -15989,11 +16028,12 @@
       },
       {
         "part": "迷",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "헷갈리다",
         "hun_eum": "미혹할 미"
       }
     ],
-    "explanation_ko": "말(言)을 헷갈리게 꾸민 것이라 '수수께끼'를 뜻한다."
+    "explanation_ko": "말(言)을 헷갈리게(迷) 꾸민 것이라 '수수께끼'를 뜻한다."
   },
   "講": {
     "char": "講",
@@ -16071,7 +16111,8 @@
     "parts": [
       {
         "part": "敬",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "삼가다",
         "hun_eum": "공경할 경",
         "on": "ケイ"
       },
@@ -16081,7 +16122,7 @@
         "gloss_ko": "말"
       }
     ],
-    "explanation_ko": "말(言)로 일깨워 조심시키는 데서 '경계하다'를 뜻한다."
+    "explanation_ko": "말(言)로 일깨워 삼가게(敬) 하는 데서 '경계하다'를 뜻한다."
   },
   "議": {
     "char": "議",
@@ -16995,11 +17036,12 @@
       },
       {
         "part": "反",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "되돌리다",
         "hun_eum": "돌이킬 반"
       }
     ],
-    "explanation_ko": "가던 길(辶)을 되돌아오는 데서 '돌아가다·돌려주다'를 뜻한다."
+    "explanation_ko": "가던 길(辶)을 되돌아오는(反) 데서 '돌아가다·돌려주다'를 뜻한다."
   },
   "述": {
     "char": "述",
@@ -17180,12 +17222,13 @@
       },
       {
         "part": "隶",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "따라잡다",
         "hun_eum": "미칠 이",
         "on": "タイ"
       }
     ],
-    "explanation_ko": "뒤쫓아 가(辶) 따라잡는 데서 '붙잡다'를 뜻한다."
+    "explanation_ko": "뒤쫓아 가(辶) 따라잡는(隶) 데서 '붙잡다'를 뜻한다."
   },
   "週": {
     "char": "週",
@@ -17563,7 +17606,7 @@
   },
   "酒": {
     "char": "酒",
-    "type": "compound",
+    "type": "phono_semantic",
     "parts": [
       {
         "part": "氵",
@@ -17573,8 +17616,9 @@
       },
       {
         "part": "酉",
-        "role": "meaning",
-        "gloss_ko": "술 단지"
+        "role": "meaning_sound",
+        "gloss_ko": "술 단지",
+        "hun_eum": "닭 유"
       }
     ],
     "explanation_ko": "술 단지(酉)에 담긴 물(氵)이라 '술'을 뜻한다."
@@ -17935,12 +17979,13 @@
       },
       {
         "part": "監",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "비추어 보다",
         "hun_eum": "볼 감",
         "on": "カン"
       }
     ],
-    "explanation_ko": "쇠붙이(金)로 만든 비추어 보는 것이라 '거울'을 뜻한다."
+    "explanation_ko": "쇠붙이(金)로 만들어 비추어 보는(監) 것이라 '거울'을 뜻한다."
   },
   "長": {
     "char": "長",
@@ -18046,12 +18091,13 @@
       },
       {
         "part": "夅",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "내려가다",
         "hun_eum": "내릴 강",
         "on": "コウ"
       }
     ],
-    "explanation_ko": "언덕(阝)에서 아래로 내려오는 데서 '내리다'를 뜻한다."
+    "explanation_ko": "언덕(阝)에서 아래로 내려오는(夅) 데서 '내리다'를 뜻한다."
   },
   "限": {
     "char": "限",
@@ -18480,12 +18526,13 @@
       },
       {
         "part": "云",
-        "role": "sound",
+        "role": "meaning_sound",
+        "gloss_ko": "구름",
         "hun_eum": "이를 운",
         "on": "ウン"
       }
     ],
-    "explanation_ko": "비(雨)를 머금고 하늘에 떠 있는 것이라 '구름'을 뜻한다."
+    "explanation_ko": "비(雨)를 머금고 하늘에 떠 있는 구름(云)이라 '구름'을 뜻한다."
   },
   "零": {
     "char": "零",

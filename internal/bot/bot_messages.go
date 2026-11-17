@@ -43,6 +43,7 @@ type botMessages struct {
 	kanjiTypePictograph                string
 	kanjiPartFormat                    string
 	kanjiSoundPartLabel                string
+	kanjiMeaningSoundPartLabel         string
 	kanjiTitleFormat                   string
 	kanjiReadingInWordFormat           string
 	kanjiReadingOn                     string
@@ -248,6 +249,7 @@ var botMessagesByLocale = map[string]botMessages{
 		kanjiTypePictograph:                "상형문자",
 		kanjiPartFormat:                    "%s(%s)",
 		kanjiSoundPartLabel:                "발음",
+		kanjiMeaningSoundPartLabel:         "뜻+발음",
 		kanjiTitleFormat:                   "<b>%s</b>",
 		kanjiReadingInWordFormat:           "이 단어에선: %s (%s)",
 		kanjiReadingOn:                     "음독",

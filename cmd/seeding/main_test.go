@@ -246,6 +246,7 @@ func kanjiNoteProblem(note model.KanjiNote) string {
 	if !note.Type.Valid() || len(note.Parts) == 0 && strings.TrimSpace(note.ExplanationKo) == "" {
 		return "needs a valid type, and explanation_ko when it has no parts"
 	}
+	// A meaning_sound part is the note's sound part that also glosses its meaning (ADR-088).
 	var sound *model.KanjiPart
 	hasForm := false
 	for i, part := range note.Parts {
@@ -253,9 +254,12 @@ func kanjiNoteProblem(note model.KanjiNote) string {
 			return "each part needs one character and a valid role"
 		}
 		switch part.Role {
-		case model.KanjiPartSound:
-			if sound != nil || part.GlossKo != "" || part.Base != "" {
-				return "at most one sound part, without gloss_ko or base"
+		case model.KanjiPartSound, model.KanjiPartMeaningSound:
+			if sound != nil || part.Base != "" {
+				return "at most one sound or meaning_sound part, without base"
+			}
+			if (part.Role == model.KanjiPartMeaningSound) != (part.GlossKo != "") {
+				return "a meaning_sound part needs gloss_ko, a sound part has none"
 			}
 			sound = &note.Parts[i]
 		default:
@@ -274,9 +278,58 @@ func kanjiNoteProblem(note model.KanjiNote) string {
 			return "phono_semantic needs a sound or form part, or an explanation of the sound part it cannot show"
 		}
 	} else if sound != nil {
-		return "only phono_semantic may have a sound part"
+		return "only phono_semantic may have a sound or meaning_sound part"
 	}
 	return ""
+}
+
+func TestKanjiNoteProblemSoundRoles(t *testing.T) {
+	t.Parallel()
+
+	woman := model.KanjiPart{Part: "女", Role: model.KanjiPartMeaning, GlossKo: "여자"}
+	sound := model.KanjiPart{Part: "昏", Role: model.KanjiPartSound, HunEum: "어두울 혼", On: "コン"}
+	meaningSound := model.KanjiPart{
+		Part:    "昏",
+		Role:    model.KanjiPartMeaningSound,
+		GlossKo: "저물녘",
+		HunEum:  "어두울 혼",
+		On:      "コン",
+	}
+	soundWithGloss := sound
+	soundWithGloss.GlossKo = "저물녘"
+	meaningSoundWithoutGloss := meaningSound
+	meaningSoundWithoutGloss.GlossKo = ""
+	for _, testCase := range []struct {
+		name      string
+		noteType  model.KanjiNoteType
+		parts     []model.KanjiPart
+		wantValid bool
+	}{
+		{"sound part", model.KanjiNotePhonoSemantic, []model.KanjiPart{woman, sound}, true},
+		{"meaning_sound part", model.KanjiNotePhonoSemantic, []model.KanjiPart{woman, meaningSound}, true},
+		{"meaning_sound without gloss", model.KanjiNotePhonoSemantic, []model.KanjiPart{woman, meaningSoundWithoutGloss}, false},
+		{"sound with gloss", model.KanjiNotePhonoSemantic, []model.KanjiPart{woman, soundWithGloss}, false},
+		{"sound and meaning_sound together", model.KanjiNotePhonoSemantic, []model.KanjiPart{sound, meaningSound}, false},
+		{"meaning_sound outside phono_semantic", model.KanjiNoteCompound, []model.KanjiPart{woman, meaningSound}, false},
+	} {
+		t.Run(
+			testCase.name,
+			func(t *testing.T) {
+				problem := kanjiNoteProblem(model.KanjiNote{
+					Character: "婚",
+					Type:      testCase.noteType,
+					Parts:     testCase.parts,
+				})
+				if (problem == "") != testCase.wantValid {
+					t.Errorf(
+						"kanjiNoteProblem = %q, want valid %v",
+						problem,
+						testCase.wantValid,
+					)
+				}
+			},
+		)
+	}
 }
 
 // radicalBases lists the kanji each radical variant may stand for as a part's base. A meaning part always
