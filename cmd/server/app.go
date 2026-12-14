@@ -37,7 +37,6 @@ func initializeApp(appConfig *config.Config) (_ *app, err error) {
 		)
 	}
 
-	// Closed on shutdown, or before returning if a later step fails, so a failed start leaks no connection.
 	closers := []io.Closer{db, redisClient}
 	defer func() {
 		if err != nil {
@@ -84,8 +83,6 @@ func initializeApp(appConfig *config.Config) (_ *app, err error) {
 					db,
 					redisClient,
 				),
-				// The Mini App only reports a graded handwriting answer; SessionFlow
-				// refreshes the Telegram message.
 				miniapp.NewHandler(miniapp.HandlerDependencies{
 					Session: services.session,
 					Verifier: miniapp.NewInitDataVerifier(
@@ -103,7 +100,6 @@ func initializeApp(appConfig *config.Config) (_ *app, err error) {
 // Run binds the HTTP port first so a port conflict starts nothing. It returns after ctx is canceled or
 // the HTTP server fails, once shutdown has drained in-flight work and DB/Redis are closed.
 func (application *app) Run(ctx context.Context) error {
-	// Deferred so DB/Redis close after shutdown, and also on an early listen failure.
 	defer closeAll(application.closers)
 
 	listener, err := net.Listen(
@@ -138,7 +134,6 @@ func (application *app) Run(ctx context.Context) error {
 	select {
 	case <-ctx.Done():
 	case err := <-serveErr:
-		// Shutdown has not run yet, so any return from Serve is a failure.
 		runErr = fmt.Errorf(
 			"HTTP server error: %w",
 			err,
@@ -148,8 +143,6 @@ func (application *app) Run(ctx context.Context) error {
 	return runErr
 }
 
-// shutdown stops Telegram updates, drains HTTP, then stops the scheduler, each within one shared
-// shutdownTimeout, so Run does not close DB/Redis under running work unless the timeout runs out.
 func (application *app) shutdown() {
 	log.Println("Shutting down...")
 
@@ -181,7 +174,6 @@ func (application *app) shutdown() {
 	}
 }
 
-// closeAll logs close failures so one failure does not keep the rest open.
 func closeAll(closers []io.Closer) {
 	for _, closer := range closers {
 		if err := closer.Close(); err != nil {

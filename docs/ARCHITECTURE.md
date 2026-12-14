@@ -40,6 +40,75 @@ internal/
 
 콘텐츠 수집을 재연결할 때는 `pipeline`의 처리 결과를 `ContentService`가 받아 중복 확인·저장을 수행하고, 서비스만 `ContentRepository`를 사용한다. 현재 자동 수집은 실행되지 않는다.
 
+### 서비스 계층 (Tier1 · Tier2)
+
+**한 줄 요약**: bot·scheduler·miniapp은 Tier1 서비스만 쓴다. Tier2는 Tier1 안에 숨은 부품이고, 지금 Tier2를 가진 Tier1은 `SessionService` 하나다.
+
+- **Tier1**: exported 타입 `XxxService`. `cmd/server/services.go`의 `newServices`가 만든다.
+- **Tier2**: unexported 타입·함수. Tier1 생성자(`NewSessionService`) 안에서 만든다. 이름이 소문자라 다른 패키지가 쓰면 컴파일 오류가 난다.
+
+> 비유: 식당 손님(호출자)은 홀 직원(Tier1)에게만 주문한다. 간단한 주문은 홀 직원이 바로 처리하고(leaf), 코스 요리(세션)만 주방 안 담당자(Tier2)들이 나눠 만든다. 손님은 주방에 들어갈 수 없다(unexported).
+
+```mermaid
+flowchart TB
+    subgraph callers ["호출자"]
+        bot["bot (Flow들)"]
+        sched["scheduler"]
+        mini["miniapp"]
+    end
+    subgraph tier1 ["Tier1 — exported"]
+        session["SessionService"]
+        user["UserService"]
+        pref["MaterialPreferenceService"]
+        analyzer["AnalyzerService"]
+        llmq["LLMQuestionService"]
+        audio["AudioService"]
+    end
+    subgraph tier2 ["Tier2 — unexported, SessionService 안에만 있음"]
+        builder["selection"]
+        quizp["quizProgress (+SRS)"]
+        studyb["studyBuilder"]
+        studyp["studyProgress"]
+    end
+    lower["repository · external · redisstore(cmd/server가 주입)"]
+
+    callers --> tier1
+    session --> builder & quizp & studyb & studyp
+    tier1 --> lower
+    tier2 --> lower
+```
+
+**왜 `SessionService`만 Tier2를 갖나**: 세션은 여러 단계(선정 → 진행 → SRS 계산 → DB 반영)를 순서대로 묶어야 한다. 나머지 Tier1(User·MaterialPreference·Analyzer·LLMQuestion·Audio)은 repository·외부 client를 한두 번 부르는 leaf라 쪼갤 내부 단계가 없다.
+
+| `SessionService` 필드 | Tier2 타입 | 하는 일 |
+|---|---|---|
+| `selection` | `sessionBuilderService` | Quiz 세션 생성: 아침·저녁·복습 문항 선정 + session row 저장 |
+| `quizProgress` | `quizActiveSessionService` | Quiz 진행 상태: 답안 기록, SRS 계산(`srs.go`의 `scheduleAnswer` 함수), 완료 시 DB 반영 |
+| `studyBuilder` | `studySessionService` | Study 세션 생성: 학습 자료 선정 + session row 저장(트랜잭션) |
+| `studyProgress` | `studyActiveSessionService` | Study 진행 상태: 시작, 학습 표시, 완료 |
+
+채점은 Tier2가 아니라 `SessionService` 메서드(`gradeQuizAnswer`, `SubmitHandwriting`) 안에 있다. 텍스트·선택지 답안은 exact match로 채점하고, LLM 채점은 손글씨만 한다.
+
+**호출자별로 받는 Tier1** — 각 호출자는 실제로 부르는 메서드만 담은 좁은 인터페이스로 받는다. 조립은 `cmd/server/server.go`·`app.go`에서 한다.
+
+| 호출자 | 받는 Tier1 |
+|---|---|
+| bot `Bot` (update 라우팅·메뉴) | User · Session · Analyzer |
+| bot `SessionFlow` (Quiz 진행) | Session · User · MaterialPreference · Audio |
+| bot `StudyFlow` | Session · MaterialPreference |
+| bot `SettingsFlow` | User · MaterialPreference |
+| bot `LLMQuestionFlow` | User · LLMQuestion · Session |
+| scheduler | User · Session |
+| miniapp (손글씨) | Session (+ 화면 갱신용 bot `SessionFlow`, Tier1 아님) |
+
+**새 서비스를 어디에 둘까**
+
+- bot·scheduler·miniapp이 직접 부르면 → Tier1 (exported, `newServices`에 추가)
+- 특정 Tier1의 내부 단계면 → 그 Tier1 생성자 안에서 만드는 Tier2 (unexported)
+- Tier2를 하위 패키지(`service/srs` 등)로 빼지 않는다. 같은 `service` 패키지 안에서 파일로 나눈다.
+
+`ContentService`는 exported지만 서버 기동 때 만들지 않아 위 목록에서 뺐다(ADR-057). 결정 배경은 [ADR-059 §8.2·§8.6·§8.8](adr/ADR-059_architecture_simplification.md#82-서비스-2계층)에 있다. 그 §8.2 다이어그램과 지금 코드는 다르다: `Tip`·`llm`은 삭제, `grading`은 `SessionService` 메서드로 흡수, `Stats`·`Preference`는 `AnalyzerService`·`MaterialPreferenceService`라는 이름으로 남았다. 현재 구성은 이 섹션을 기준으로 본다.
+
 ### 패키지 import 경계
 
 `internal/import_boundary_test.go`가 `go list`로 `internal/...` 각 패키지의 non-test import를 검사한다. 패키지별 허용 목록에 없는 내부 import, 규칙이 없는 새 패키지, 소유 패키지 밖의 드라이버·SDK import(go-redis·`lib/pq`·sqlx·Telegram·go-openai·AWS SDK)는 `make test`에서 실패한다. 경계를 바꾸려면 같은 diff에서 그 표를 고치고 근거를 남긴다. 규칙의 근거는 [ADR-059 §5·§8.4·§8.9](adr/ADR-059_architecture_simplification.md), ADR-061, ADR-069 ([adr/ADR_from_61_to_80.md](adr/ADR_from_61_to_80.md))에 있다.

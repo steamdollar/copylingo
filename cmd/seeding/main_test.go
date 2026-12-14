@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"regexp"
 	"slices"
 	"strings"
 	"testing"
@@ -679,5 +680,64 @@ func TestParseLanguageArgument(t *testing.T) {
 				arguments,
 			)
 		}
+	}
+}
+
+// inlineFurigana matches a kanji immediately followed by a parenthesized kana reading, e.g. 会社(かいしゃ).
+var inlineFurigana = regexp.MustCompile(
+	`[\x{4E00}-\x{9FFF}\x{3400}-\x{4DBF}々〆ヶ][(（][\x{3041}-\x{3096}\x{30A1}-\x{30FA}ー]+[)）]`,
+)
+
+// TestSentenceExplanationsHaveNoInlineFurigana keeps phone-unfriendly furigana out of sentence-level
+// explanations. Word-level skills are exempt because the reading is the tested content there.
+func TestSentenceExplanationsHaveNoInlineFurigana(t *testing.T) {
+	t.Parallel()
+
+	materials, looseQuestions, err := loadRecords(japanese)
+	if err != nil {
+		t.Fatalf(
+			"loadRecords: %v",
+			err,
+		)
+	}
+	sentenceSkills := []model.Skill{
+		model.SkillGrammarForm,
+		model.SkillGrammarText,
+		model.SkillSentenceComposition,
+		model.SkillListeningKeyPoint,
+		model.SkillListeningOutline,
+		model.SkillListeningQuickResponse,
+		model.SkillListeningTask,
+		model.SkillListeningVerbal,
+		model.SkillReadingInformation,
+		model.SkillReadingMedium,
+		model.SkillReadingShort,
+		model.SkillVocabularyContext,
+		model.SkillVocabularyParaphrase,
+		model.SkillVocabularyUsage,
+	}
+	check := func(question model.Question) {
+		if question.Skill == nil || !slices.Contains(
+			sentenceSkills,
+			*question.Skill,
+		) {
+			return
+		}
+		if found := inlineFurigana.FindString(question.Explanation); found != "" {
+			t.Errorf(
+				"question %q (%s) explanation has inline furigana %q",
+				*question.QuestionKey,
+				*question.Skill,
+				found,
+			)
+		}
+	}
+	for _, material := range materials {
+		for _, question := range material.Questions {
+			check(question)
+		}
+	}
+	for _, question := range looseQuestions {
+		check(*question)
 	}
 }
